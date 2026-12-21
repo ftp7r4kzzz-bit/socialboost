@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialBoost</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f4fa;color:#242039}
+header{background:#211b3c;color:white;padding:25px 8%;font-size:25px;font-weight:bold}
+header span{color:#b69aff}
+main{max-width:850px;margin:40px auto;padding:20px}
+h1{font-size:30px}
+p{color:#777}
+.card{background:white;padding:25px;border-radius:16px;margin-top:22px;box-shadow:0 4px 20px
+#0000000b}
+label{display:block;font-weight:bold;margin:17px 0 8px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;font-size:
+15px}
+button{background:#7654db;color:white;border:0;padding:14px 20px;border-radius:9px;font-weight:bold;
+cursor:pointer;margin-top:20px}
+button:hover{background:#6040bd}
+#result{white-space:pre-wrap;line-height:1.7;background:#f7f5ff;padding:18px;border-radius:10px;
+margin-top:20px;display:none}
+footer{text-align:center;color:#888;padding:30px}
+</style>
+</head>
+<body>
+<header>Social<span>Boost</span> ■</header>
+<main>
+<h1>Crée tes publications facilement</h1>
+<p>Ton assistant de communication pour développer ton commerce.</p>
+<div class="card">
+<h2>Créer une publication</h2>
+<label>Nom de ton commerce</label>
+<input id="shop" placeholder="Ex : Boutique Lina">
+<label>Ton produit ou service</label>
+<input id="product" placeholder="Ex : Nouvelle collection de vêtements">
+<label>Ton offre</label>
+<input id="offer" placeholder="Ex : -20 % cette semaine">
+<label>Réseau social</label>
+<select id="network">
+<option>Instagram</option>
+<option>Facebook</option>
+<option>TikTok</option>
+</select>
+<label>Style souhaité</label>
+<select id="style">
+<option>Professionnel</option>
+<option>Amical</option>
+<option>Dynamique</option>
+<option>Élégant</option>
+</select>
+<button onclick="generate()">Créer ma publication ■</button>
+<div id="result"></div>
+<button id="copy" onclick="copyText()" style="display:none">Copier ma publication</button>
+</div>
+</main>
+<footer>SocialBoost © 2026 · Ton commerce, notre inspiration.</footer>
+<script>
+function generate(){
+const shop=document.getElementById('shop').value.trim();
+const product=document.getElementById('product').value.trim();
+const offer=document.getElementById('offer').value.trim();
+const network=document.getElementById('network').value;
+const style=document.getElementById('style').value;
+if(!shop||!product){alert("Remplis le nom du commerce et le produit.");return;}
+const intros={
+"Professionnel":"Découvrez notre sélection !",
+"Amical":"On a une petite nouveauté pour vous ! ■",
+"Dynamique":"C'est le moment de vous faire plaisir ! ■",
+"Élégant":"Laissez-vous séduire par notre nouveauté."
+};
+const result=`■ ${intros[style]}
+■ ${shop}
+Découvrez : ${product} !
+${offer ? "■ Offre spéciale : "+offer : "Venez découvrir nos produits en boutique !"}
+■ Contactez-nous pour plus d'informations.
+#commerce #nouveauté #shopping #${network.toLowerCase()}`;
+
+document.getElementById('result').textContent=result;
+document.getElementById('result').style.display='block';
+document.getElementById('copy').style.display='inline-block';
+}
+function copyText(){
+navigator.clipboard.writeText(document.getElementById('result').textContent)
+.then(()=>alert("Publication copiée !"))
+.catch(()=>alert("Sélectionne le texte pour le copier."));
+}
+</script>
+</body>
+</html>
